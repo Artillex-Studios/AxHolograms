@@ -3,6 +3,7 @@ package com.artillexstudios.axholograms.api.holograms.data;
 import com.artillexstudios.axapi.packetentity.meta.entity.DisplayMeta;
 import com.artillexstudios.axapi.utils.Quaternion;
 import com.artillexstudios.axapi.utils.Vector3f;
+import org.jspecify.annotations.Nullable;
 
 public interface DisplayHologramPageData extends HologramPageData {
 
@@ -26,31 +27,38 @@ public interface DisplayHologramPageData extends HologramPageData {
 
     void setBillboardConstrain(DisplayMeta.BillboardConstrain billboardConstrain);
 
-    int getBrightnessOverride();
+    @Nullable
+    Integer getBrightnessOverride();
 
-    void setBrightnessOverride(int brightnessOverride);
+    void setBrightnessOverride(@Nullable Integer brightnessOverride);
 
-    float getViewRange();
+    @Nullable
+    Float getViewRange();
 
-    void setViewRange(float viewRange);
+    void setViewRange(@Nullable Float viewRange);
 
-    float getShadowRadius();
+    @Nullable
+    Float getShadowRadius();
 
-    void setShadowRadius(float shadowRadius);
+    void setShadowRadius(@Nullable Float shadowRadius);
 
-    float getShadowStrength();
+    @Nullable
+    Float getShadowStrength();
 
-    void setShadowStrength(float shadowStrength);
+    void setShadowStrength(@Nullable Float shadowStrength);
 
-    float getWidth();
+    @Nullable
+    Float getWidth();
 
-    void setWidth(float width);
+    void setWidth(@Nullable Float width);
 
-    float getHeight();
+    @Nullable
+    Float getHeight();
 
-    void setHeight(float height);
+    void setHeight(@Nullable Float height);
 
-    int getGlowColorOverride();
+    @Nullable
+    Integer getGlowColorOverride();
 
-    void setGlowColorOverride(int glowColorOverride);
+    void setGlowColorOverride(@Nullable Integer glowColorOverride);
 }

@@ -1,6 +1,7 @@
 package com.artillexstudios.axholograms.api.holograms.data;
 
 import com.artillexstudios.axapi.packetentity.meta.entity.TextDisplayMeta;
+import org.jspecify.annotations.Nullable;
 
 public interface TextDisplayHologramPageData extends DisplayHologramPageData {
 
@@ -8,31 +9,37 @@ public interface TextDisplayHologramPageData extends DisplayHologramPageData {
 
     void setContent(String content);
 
-    int getLineWidth();
+    @Nullable
+    Integer getLineWidth();
 
-    void setLineWidth(int lineWidth);
+    void setLineWidth(@Nullable Integer lineWidth);
 
-    int getBackgroundColor();
+    @Nullable
+    Integer getBackgroundColor();
 
-    void setBackgroundColor(int backgroundColor);
+    void setBackgroundColor(@Nullable Integer backgroundColor);
 
-    byte getTextOpacity();
+    @Nullable
+    Byte getTextOpacity();
 
-    void setTextOpacity(byte textOpacity);
+    void setTextOpacity(@Nullable Byte textOpacity);
 
     TextDisplayMeta.Alignment getAlignment();
 
     void setAlignment(TextDisplayMeta.Alignment alignment);
 
-    boolean hasShadow();
+    @Nullable
+    Boolean hasShadow();
 
-    void setHasShadow(boolean hasShadow);
+    void setHasShadow(@Nullable Boolean hasShadow);
 
-    boolean isSeeThrough();
+    @Nullable
+    Boolean isSeeThrough();
 
-    void setSeeThrough(boolean isSeeThrough);
+    void setSeeThrough(@Nullable Boolean isSeeThrough);
 
-    boolean hasDefaultBackground();
+    @Nullable
+    Boolean hasDefaultBackground();
 
-    void setHasDefaultBackground(boolean hasDefaultBackground);
+    void setHasDefaultBackground(@Nullable Boolean hasDefaultBackground);
 }

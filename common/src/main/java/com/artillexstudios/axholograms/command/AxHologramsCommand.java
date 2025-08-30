@@ -1,9 +1,11 @@
 package com.artillexstudios.axholograms.command;
 
 import com.artillexstudios.axapi.packetentity.meta.entity.DisplayMeta;
+import com.artillexstudios.axapi.packetentity.meta.entity.TextDisplayMeta;
 import com.artillexstudios.axapi.utils.Location;
 import com.artillexstudios.axapi.utils.MessageUtils;
 import com.artillexstudios.axapi.utils.PaperUtils;
+import com.artillexstudios.axapi.utils.Quaternion;
 import com.artillexstudios.axapi.utils.Vector3f;
 import com.artillexstudios.axholograms.AxHologramsPlugin;
 import com.artillexstudios.axholograms.api.AxHologramsAPI;
@@ -18,6 +20,7 @@ import com.artillexstudios.axholograms.hologram.HologramPage;
 import dev.jorel.commandapi.CommandAPI;
 import dev.jorel.commandapi.CommandAPIBukkitConfig;
 import dev.jorel.commandapi.CommandTree;
+import dev.jorel.commandapi.arguments.BooleanArgument;
 import dev.jorel.commandapi.arguments.FloatArgument;
 import dev.jorel.commandapi.arguments.GreedyStringArgument;
 import dev.jorel.commandapi.arguments.IntegerArgument;
@@ -64,7 +67,7 @@ public class AxHologramsCommand {
                                             }
 
                                             Hologram hologram = AxHologramsAPI.getInstance().createSaveableHologram(name, Location.create(sender.getLocation()));
-                                            hologram.addPage(new HologramPage(type.createDefaultPageData()));
+                                            hologram.addPage(new HologramPage(type.createDefaultPageData(hologram.getCommonData(type))));
                                             hologram.loadWithWorld();
                                             hologram.save();
                                             AxHologramsAPI.getInstance().getRegistry().register(hologram);
@@ -125,7 +128,7 @@ public class AxHologramsCommand {
                                                                     }
                                                                     String contentArgument = args.getByClass("content", String.class);
 
-                                                                    String content = data.getContent() + "\n<br>" + contentArgument;
+                                                                    String content = data.getContent() + "\n" + contentArgument;
                                                                     data.setContent(content);
                                                                     hologram.save();
                                                                 })
@@ -140,7 +143,7 @@ public class AxHologramsCommand {
                                                             }
                                                             String contentArgument = args.getByClass("content", String.class);
 
-                                                            String content = data.getContent() + "\n<br>" + contentArgument;
+                                                            String content = data.getContent() + "<br>" + contentArgument;
                                                             data.setContent(content);
                                                             hologram.save();
                                                         })
@@ -182,6 +185,12 @@ public class AxHologramsCommand {
                                         )
                                 )
                                 .then(new LiteralArgument("translation")
+                                        .executes((sender, args) -> {
+                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                            DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                            data.setTranslation(null);
+                                            hologram.save();
+                                        })
                                         .then(new FloatArgument("x")
                                                 .then(new FloatArgument("y")
                                                         .then(new FloatArgument("z")
@@ -200,6 +209,12 @@ public class AxHologramsCommand {
                                         )
                                 )
                                 .then(new LiteralArgument("scale")
+                                        .executes((sender, args) -> {
+                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                            DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                            data.setScale(null);
+                                            hologram.save();
+                                        })
                                         .then(new FloatArgument("x")
                                                 .then(new FloatArgument("y")
                                                         .then(new FloatArgument("z")
@@ -216,7 +231,68 @@ public class AxHologramsCommand {
                                                         )
                                                 )
                                         )
-                                ).then(new LiteralArgument("billboard")
+                                )
+                                .then(new LiteralArgument("rotationleft")
+                                        .executes((sender, args) -> {
+                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                            DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                            data.setRotationLeft(null);
+                                            hologram.save();
+                                        })
+                                        .then(new FloatArgument("x")
+                                                .then(new FloatArgument("y")
+                                                        .then(new FloatArgument("z")
+                                                                .then(new FloatArgument("w")
+                                                                        .executes((sender, args) -> {
+                                                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                                                            DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                                                            float x = args.getByClass("x", Float.class);
+                                                                            float y = args.getByClass("y", Float.class);
+                                                                            float z = args.getByClass("z", Float.class);
+                                                                            float w = args.getByClass("w", Float.class);
+
+                                                                            data.setRotationLeft(new Quaternion(x, y, z, w));
+                                                                            hologram.save();
+                                                                        })
+                                                                )
+                                                        )
+                                                )
+                                        )
+                                )
+                                .then(new LiteralArgument("rotationright")
+                                        .executes((sender, args) -> {
+                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                            DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                            data.setRotationLeft(null);
+                                            hologram.save();
+                                        })
+                                        .then(new FloatArgument("x")
+                                                .then(new FloatArgument("y")
+                                                        .then(new FloatArgument("z")
+                                                                .then(new FloatArgument("w")
+                                                                        .executes((sender, args) -> {
+                                                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                                                            DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                                                            float x = args.getByClass("x", Float.class);
+                                                                            float y = args.getByClass("y", Float.class);
+                                                                            float z = args.getByClass("z", Float.class);
+                                                                            float w = args.getByClass("w", Float.class);
+
+                                                                            data.setRotationRight(new Quaternion(x, y, z, w));
+                                                                            hologram.save();
+                                                                        })
+                                                                )
+                                                        )
+                                                )
+                                        )
+                                )
+                                .then(new LiteralArgument("billboard")
+                                        .executes((sender, args) -> {
+                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                            DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                            data.setBillboardConstrain(null);
+                                            hologram.save();
+                                        })
                                         .then(new MultiLiteralArgument("constrain", Arrays.stream(DisplayMeta.BillboardConstrain.values())
                                                         .map(DisplayMeta.BillboardConstrain::name)
                                                         .map(line -> line.toLowerCase(Locale.ENGLISH))
@@ -231,6 +307,250 @@ public class AxHologramsCommand {
                                                             data.setBillboardConstrain(constrain);
                                                             hologram.save();
                                                         })
+                                        )
+                                )
+                                .then(new LiteralArgument("brightness")
+                                        .executes((sender, args) -> {
+                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                            DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                            data.setBrightnessOverride(null);
+                                            hologram.save();
+                                        })
+                                        .then(new IntegerArgument("amount")
+                                                        .executes((sender, args) -> {
+                                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                                            Integer brightnessOverride = args.getByClass("amount", Integer.class);
+                                                            DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                                            data.setBrightnessOverride(brightnessOverride);
+                                                            hologram.save();
+                                                        })
+                                        )
+                                )
+                                .then(new LiteralArgument("viewrange")
+                                        .executes((sender, args) -> {
+                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                            DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                            data.setViewRange(null);
+                                            hologram.save();
+                                        })
+                                        .then(new FloatArgument("range")
+                                                .executes((sender, args) -> {
+                                                    Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                                    Float viewRange = args.getByClass("range", Float.class);
+                                                    DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                                    data.setViewRange(viewRange);
+                                                    hologram.save();
+                                                })
+                                        )
+                                )
+                                .then(new LiteralArgument("shadowradius")
+                                        .executes((sender, args) -> {
+                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                            DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                            data.setShadowRadius(null);
+                                            hologram.save();
+                                        })
+                                        .then(new FloatArgument("radius")
+                                                .executes((sender, args) -> {
+                                                    Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                                    Float shadowRadius = args.getByClass("radius", Float.class);
+                                                    DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                                    data.setShadowRadius(shadowRadius);
+                                                    hologram.save();
+                                                })
+                                        )
+                                )
+                                .then(new LiteralArgument("shadowstrength")
+                                        .executes((sender, args) -> {
+                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                            DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                            data.setShadowStrength(null);
+                                            hologram.save();
+                                        })
+                                        .then(new FloatArgument("strength")
+                                                .executes((sender, args) -> {
+                                                    Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                                    Float shadowStrength = args.getByClass("strength", Float.class);
+                                                    DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                                    data.setShadowStrength(shadowStrength);
+                                                    hologram.save();
+                                                })
+                                        )
+                                )
+                                .then(new LiteralArgument("width")
+                                        .executes((sender, args) -> {
+                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                            DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                            data.setWidth(null);
+                                            hologram.save();
+                                        })
+                                        .then(new FloatArgument("value")
+                                                .executes((sender, args) -> {
+                                                    Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                                    Float viewRange = args.getByClass("value", Float.class);
+                                                    DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                                    data.setWidth(viewRange);
+                                                    hologram.save();
+                                                })
+                                        )
+                                )
+                                .then(new LiteralArgument("height")
+                                        .executes((sender, args) -> {
+                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                            DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                            data.setHeight(null);
+                                            hologram.save();
+                                        })
+                                        .then(new FloatArgument("value")
+                                                .executes((sender, args) -> {
+                                                    Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                                    Float viewRange = args.getByClass("value", Float.class);
+                                                    DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                                    data.setHeight(viewRange);
+                                                    hologram.save();
+                                                })
+                                        )
+                                )
+                                .then(new LiteralArgument("glowcolor")
+                                        .executes((sender, args) -> {
+                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                            DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                            data.setGlowColorOverride(null);
+                                            hologram.save();
+                                        })
+                                        .then(new IntegerArgument("color")
+                                                .executes((sender, args) -> {
+                                                    Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                                    Integer color = args.getByClass("color", Integer.class);
+                                                    DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                                    data.setGlowColorOverride(color);
+                                                    hologram.save();
+                                                })
+                                        )
+                                )
+                                .then(new LiteralArgument("linewidth")
+                                        .executes((sender, args) -> {
+                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                            TextHologramPageData data = (TextHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                            data.setLineWidth(null);
+                                            hologram.save();
+                                        })
+                                        .then(new IntegerArgument("width")
+                                                .executes((sender, args) -> {
+                                                    Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                                    Integer lineWidth = args.getByClass("width", Integer.class);
+                                                    TextHologramPageData data = (TextHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                                    data.setLineWidth(lineWidth);
+                                                    hologram.save();
+                                                })
+                                        )
+                                )
+                                .then(new LiteralArgument("backgroundcolor")
+                                        .executes((sender, args) -> {
+                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                            TextHologramPageData data = (TextHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                            data.setBackgroundColor(null);
+                                            hologram.save();
+                                        })
+                                        .then(new IntegerArgument("color")
+                                                .executes((sender, args) -> {
+                                                    Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                                    Integer backgroundColor = args.getByClass("color", Integer.class);
+                                                    TextHologramPageData data = (TextHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                                    data.setBackgroundColor(backgroundColor);
+                                                    hologram.save();
+                                                })
+                                        )
+                                )
+                                .then(new LiteralArgument("opacity")
+                                        .executes((sender, args) -> {
+                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                            TextHologramPageData data = (TextHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                            data.setTextOpacity(null);
+                                            hologram.save();
+                                        })
+                                        .then(new IntegerArgument("value")
+                                                .executes((sender, args) -> {
+                                                    Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                                    Integer textOpacity = args.getByClass("value", Integer.class);
+                                                    TextHologramPageData data = (TextHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                                    data.setTextOpacity(textOpacity.byteValue());
+                                                    hologram.save();
+                                                })
+                                        )
+                                )
+                                .then(new LiteralArgument("alignment")
+                                        .executes((sender, args) -> {
+                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                            TextHologramPageData data = (TextHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                            data.setAlignment(null);
+                                            hologram.save();
+                                        })
+                                        .then(new MultiLiteralArgument("value", Arrays.stream(TextDisplayMeta.Alignment.values())
+                                                        .map(TextDisplayMeta.Alignment::name)
+                                                        .map(line -> line.toLowerCase(Locale.ENGLISH))
+                                                        .toList()
+                                                        .toArray(new String[0])
+                                                )
+                                                .executes((sender, args) -> {
+                                                    Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                                    String alignmentName = args.getByClass("value", String.class);
+                                                    TextDisplayMeta.Alignment alignment = TextDisplayMeta.Alignment.valueOf(alignmentName.toUpperCase(Locale.ENGLISH));
+                                                    TextHologramPageData data = (TextHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                                    data.setAlignment(alignment);
+                                                    hologram.save();
+                                                })
+                                        )
+                                )
+                                .then(new LiteralArgument("shadow")
+                                        .executes((sender, args) -> {
+                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                            TextHologramPageData data = (TextHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                            data.setHasShadow(null);
+                                            hologram.save();
+                                        })
+                                        .then(new BooleanArgument("value")
+                                                .executes((sender, args) -> {
+                                                    Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                                    Boolean hasShadow = args.getByClass("value", Boolean.class);
+                                                    TextHologramPageData data = (TextHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                                    data.setHasShadow(hasShadow);
+                                                    hologram.save();
+                                                })
+                                        )
+                                )
+                                .then(new LiteralArgument("seethrough")
+                                        .executes((sender, args) -> {
+                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                            TextHologramPageData data = (TextHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                            data.setSeeThrough(null);
+                                            hologram.save();
+                                        })
+                                        .then(new BooleanArgument("value")
+                                                .executes((sender, args) -> {
+                                                    Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                                    Boolean isSeeThrough = args.getByClass("value", Boolean.class);
+                                                    TextHologramPageData data = (TextHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                                    data.setSeeThrough(isSeeThrough);
+                                                    hologram.save();
+                                                })
+                                        )
+                                )
+                                .then(new LiteralArgument("defaultbackground")
+                                        .executes((sender, args) -> {
+                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                            TextHologramPageData data = (TextHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                            data.setHasDefaultBackground(null);
+                                            hologram.save();
+                                        })
+                                        .then(new BooleanArgument("value")
+                                                .executes((sender, args) -> {
+                                                    Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                                    Boolean hasDefaultBackground = args.getByClass("value", Boolean.class);
+                                                    TextHologramPageData data = (TextHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                                    data.setHasDefaultBackground(hasDefaultBackground);
+                                                    hologram.save();
+                                                })
                                         )
                                 )
                         )

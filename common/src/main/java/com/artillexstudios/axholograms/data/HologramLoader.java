@@ -48,13 +48,6 @@ public class HologramLoader {
             String name = FilenameUtils.getBaseName(file.getName());
             Location location = LocationSerializer.INSTANCE.deserialize(configuration.getString("location"));
             Hologram hologram = new Hologram(name, location, true);
-            MapConfigurationGetter common = configuration.getConfigurationSection("common");
-            if (common.wrapped() != null) {
-                for (HologramType<?> type : AxHologramsAPI.getInstance().getTypes().registered()) {
-                    HologramPageData commonData = hologram.getCommonData(type);
-                    commonData.deserialize(common);
-                }
-            }
 
             List<MapConfigurationGetter> getters = configuration.getList("pages", object -> {
                 if (Config.debug) {
@@ -73,21 +66,25 @@ public class HologramLoader {
                     continue;
                 }
 
-                HologramType<?> type = AxHologramsAPI.getInstance().getHologramTypeByName(typeName);
+                HologramType type = AxHologramsAPI.getInstance().getHologramTypeByName(typeName);
                 if (type == null) {
                     LogUtils.warn("Failed to load hologram named {}, because the type of a page is invalid! Valid types: {}", name, AxHologramsAPI.getInstance().getTypes().names());
                     continue;
                 }
 
-                HologramPageData pageData = type.createPageData();
+                HologramPageData pageData = type.createPageData(hologram.getCommonData(type));
                 pageData.deserialize(getter);
                 HologramPage page = new HologramPage(pageData);
                 hologram.addPage(page);
             }
 
-            for (HologramType<?> type : AxHologramsAPI.getInstance().getTypes().registered()) {
-                HologramPageData commonData = hologram.getCommonData(type);
-                commonData.getChangeListener().run();
+            MapConfigurationGetter common = configuration.getConfiguration("common");
+            if (common.wrapped() != null) {
+                for (HologramType<?> type : AxHologramsAPI.getInstance().getTypes().registered()) {
+                    HologramPageData commonData = hologram.getCommonData(type);
+                    commonData.deserialize(common);
+                    commonData.getChangeListener().run();
+                }
             }
 
             AxHologramsAPI.getInstance().getRegistry().register(hologram);

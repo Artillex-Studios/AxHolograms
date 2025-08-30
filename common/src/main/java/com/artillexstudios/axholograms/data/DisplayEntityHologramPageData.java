@@ -7,12 +7,14 @@ import com.artillexstudios.axapi.utils.Quaternion;
 import com.artillexstudios.axapi.utils.Vector3f;
 import com.artillexstudios.axapi.utils.logging.LogUtils;
 import com.artillexstudios.axholograms.api.holograms.data.DisplayHologramPageData;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
 public abstract class DisplayEntityHologramPageData implements DisplayHologramPageData {
+    private final DisplayEntityHologramPageData common;
     private Runnable changeListener;
     private Vector3f translation;
     private Vector3f scale;
@@ -27,9 +29,13 @@ public abstract class DisplayEntityHologramPageData implements DisplayHologramPa
     private Float height;
     private Integer glowColorOverride;
 
+    public DisplayEntityHologramPageData(DisplayEntityHologramPageData common) {
+        this.common = common;
+    }
+
     @Override
     public Vector3f getTranslation() {
-        return this.translation;
+        return this.translation == null && this.getCommon() != null ? this.getCommon().translation : this.translation;
     }
 
     @Override
@@ -44,7 +50,7 @@ public abstract class DisplayEntityHologramPageData implements DisplayHologramPa
 
     @Override
     public Vector3f getScale() {
-        return this.scale;
+        return this.scale == null && this.getCommon() != null ? this.getCommon().scale : this.scale;
     }
 
     @Override
@@ -59,7 +65,7 @@ public abstract class DisplayEntityHologramPageData implements DisplayHologramPa
 
     @Override
     public Quaternion getRotationLeft() {
-        return this.rotationLeft;
+        return this.rotationLeft == null && this.getCommon() != null ? this.getCommon().rotationLeft : this.rotationLeft;
     }
 
     @Override
@@ -74,7 +80,7 @@ public abstract class DisplayEntityHologramPageData implements DisplayHologramPa
 
     @Override
     public Quaternion getRotationRight() {
-        return this.rotationRight;
+        return this.rotationRight == null && this.getCommon() != null ? this.getCommon().rotationRight : this.rotationRight;
     }
 
     @Override
@@ -89,7 +95,7 @@ public abstract class DisplayEntityHologramPageData implements DisplayHologramPa
 
     @Override
     public DisplayMeta.BillboardConstrain getBillboardConstrain() {
-        return this.billboardConstrain;
+        return this.billboardConstrain == null && this.getCommon() != null ? this.getCommon().billboardConstrain : this.billboardConstrain;
     }
 
     @Override
@@ -102,13 +108,14 @@ public abstract class DisplayEntityHologramPageData implements DisplayHologramPa
         }
     }
 
+    @Nullable
     @Override
-    public int getBrightnessOverride() {
-        return this.brightnessOverride;
+    public Integer getBrightnessOverride() {
+        return this.brightnessOverride == null && this.getCommon() != null ? this.getCommon().brightnessOverride : this.brightnessOverride;
     }
 
     @Override
-    public void setBrightnessOverride(int brightnessOverride) {
+    public void setBrightnessOverride(@Nullable Integer brightnessOverride) {
         boolean changed = !Objects.equals(this.brightnessOverride, brightnessOverride);
         this.brightnessOverride = brightnessOverride;
 
@@ -117,13 +124,15 @@ public abstract class DisplayEntityHologramPageData implements DisplayHologramPa
         }
     }
 
+    @Nullable
     @Override
-    public float getViewRange() {
-        return this.viewRange;
+    public Float getViewRange() {
+        return this.viewRange == null && this.getCommon() != null ? this.getCommon().viewRange : this.viewRange;
     }
 
+
     @Override
-    public void setViewRange(float viewRange) {
+    public void setViewRange(@Nullable Float viewRange) {
         boolean changed = !Objects.equals(this.viewRange, viewRange);
         this.viewRange = viewRange;
 
@@ -132,13 +141,14 @@ public abstract class DisplayEntityHologramPageData implements DisplayHologramPa
         }
     }
 
+    @Nullable
     @Override
-    public float getShadowRadius() {
-        return this.shadowRadius;
+    public Float getShadowRadius() {
+        return this.shadowRadius == null && this.getCommon() != null ? this.getCommon().shadowRadius : this.shadowRadius;
     }
 
     @Override
-    public void setShadowRadius(float shadowRadius) {
+    public void setShadowRadius(@Nullable Float shadowRadius) {
         boolean changed = !Objects.equals(this.shadowRadius, shadowRadius);
         this.shadowRadius = shadowRadius;
 
@@ -147,13 +157,14 @@ public abstract class DisplayEntityHologramPageData implements DisplayHologramPa
         }
     }
 
+    @Nullable
     @Override
-    public float getShadowStrength() {
-        return this.shadowStrength;
+    public Float getShadowStrength() {
+        return this.shadowStrength == null && this.getCommon() != null ? this.getCommon().shadowStrength : this.shadowStrength;
     }
 
     @Override
-    public void setShadowStrength(float shadowStrength) {
+    public void setShadowStrength(@Nullable Float shadowStrength) {
         boolean changed = !Objects.equals(this.shadowStrength, shadowStrength);
         this.shadowStrength = shadowStrength;
 
@@ -162,13 +173,14 @@ public abstract class DisplayEntityHologramPageData implements DisplayHologramPa
         }
     }
 
+    @Nullable
     @Override
-    public float getWidth() {
-        return this.width;
+    public Float getWidth() {
+        return this.width == null && this.getCommon() != null ? this.getCommon().width : this.width;
     }
 
     @Override
-    public void setWidth(float width) {
+    public void setWidth(@Nullable Float width) {
         boolean changed = !Objects.equals(this.width, width);
         this.width = width;
 
@@ -177,13 +189,14 @@ public abstract class DisplayEntityHologramPageData implements DisplayHologramPa
         }
     }
 
+    @Nullable
     @Override
-    public float getHeight() {
-        return this.height;
+    public Float getHeight() {
+        return this.height == null && this.getCommon() != null ? this.getCommon().height : this.height;
     }
 
     @Override
-    public void setHeight(float height) {
+    public void setHeight(@Nullable Float height) {
         boolean changed = !Objects.equals(this.height, height);
         this.height = height;
 
@@ -192,13 +205,14 @@ public abstract class DisplayEntityHologramPageData implements DisplayHologramPa
         }
     }
 
+    @Nullable
     @Override
-    public int getGlowColorOverride() {
-        return this.glowColorOverride;
+    public Integer getGlowColorOverride() {
+        return this.glowColorOverride == null && this.getCommon() != null ? this.getCommon().glowColorOverride : this.glowColorOverride;
     }
 
     @Override
-    public void setGlowColorOverride(int glowColorOverride) {
+    public void setGlowColorOverride(@Nullable Integer glowColorOverride) {
         boolean changed = !Objects.equals(this.glowColorOverride, glowColorOverride);
         this.glowColorOverride = glowColorOverride;
 
@@ -215,52 +229,52 @@ public abstract class DisplayEntityHologramPageData implements DisplayHologramPa
     @Override
     public void apply(HologramPage<?, ?> page) {
         DisplayMeta meta = (DisplayMeta) page.getEntityMeta();
-        if (this.translation != null) {
-            meta.translation(this.translation);
+        if (this.getTranslation() != null) {
+            meta.translation(this.getTranslation());
         }
 
-        if (this.scale != null) {
-            meta.scale(this.scale);
+        if (this.getScale() != null) {
+            meta.scale(this.getScale());
         }
 
-        if (this.rotationLeft != null) {
-            meta.rotationLeft(this.rotationLeft);
+        if (this.getRotationLeft() != null) {
+            meta.rotationLeft(this.getRotationLeft());
         }
 
-        if (this.rotationRight != null) {
-            meta.rotationRight(this.rotationRight);
+        if (this.getRotationRight() != null) {
+            meta.rotationRight(this.getRotationLeft());
         }
 
-        if (this.billboardConstrain != null) {
-            meta.billboardConstrain(this.billboardConstrain);
+        if (this.getBillboardConstrain() != null) {
+            meta.billboardConstrain(this.getBillboardConstrain());
         }
 
-        if (this.brightnessOverride != null) {
-            meta.brightnessOverride(this.brightnessOverride);
+        if (this.getBrightnessOverride() != null) {
+            meta.brightnessOverride(this.getBrightnessOverride());
         }
 
-        if (this.viewRange != null) {
-            meta.viewRange(this.viewRange);
+        if (this.getViewRange() != null) {
+            meta.viewRange(this.getViewRange());
         }
 
-        if (this.shadowRadius != null) {
-            meta.shadowRadius(this.shadowRadius);
+        if (this.getShadowRadius() != null) {
+            meta.shadowRadius(this.getShadowRadius());
         }
 
-        if (this.shadowStrength != null) {
-            meta.shadowStrength(this.shadowStrength);
+        if (this.getShadowStrength() != null) {
+            meta.shadowStrength(this.getShadowStrength());
         }
 
-        if (this.width != null) {
-            meta.width(this.width);
+        if (this.getWidth() != null) {
+            meta.width(this.getWidth());
         }
 
-        if (this.height != null) {
-            meta.height(this.height);
+        if (this.getHeight() != null) {
+            meta.height(this.getHeight());
         }
 
-        if (this.glowColorOverride != null) {
-            meta.glowColorOverride(this.glowColorOverride);
+        if (this.getGlowColorOverride() != null) {
+            meta.glowColorOverride(this.getGlowColorOverride());
         }
     }
 
@@ -335,8 +349,8 @@ public abstract class DisplayEntityHologramPageData implements DisplayHologramPa
 
     @Override
     public void deserialize(MapConfigurationGetter data) {
-        MapConfigurationGetter translation = data.getConfigurationSection("translation");
-        if (translation.wrapped() != null && this.translation == null) {
+        MapConfigurationGetter translation = data.getConfiguration("translation");
+        if (translation.wrapped() != null) {
             Float x = translation.getFloat("x");
             Float y = translation.getFloat("y");
             Float z = translation.getFloat("z");
@@ -347,8 +361,8 @@ public abstract class DisplayEntityHologramPageData implements DisplayHologramPa
             }
         }
 
-        MapConfigurationGetter scale = data.getConfigurationSection("scale");
-        if (scale.wrapped() != null && this.scale == null) {
+        MapConfigurationGetter scale = data.getConfiguration("scale");
+        if (scale.wrapped() != null) {
             Float x = scale.getFloat("x");
             Float y = scale.getFloat("y");
             Float z = scale.getFloat("z");
@@ -359,8 +373,8 @@ public abstract class DisplayEntityHologramPageData implements DisplayHologramPa
             }
         }
 
-        MapConfigurationGetter rotationLeft = data.getConfigurationSection("rotation-left");
-        if (rotationLeft.wrapped() != null && this.rotationLeft == null) {
+        MapConfigurationGetter rotationLeft = data.getConfiguration("rotation-left");
+        if (rotationLeft.wrapped() != null) {
             Float x = rotationLeft.getFloat("x");
             Float y = rotationLeft.getFloat("y");
             Float z = rotationLeft.getFloat("z");
@@ -372,8 +386,8 @@ public abstract class DisplayEntityHologramPageData implements DisplayHologramPa
             }
         }
 
-        MapConfigurationGetter rotationRight = data.getConfigurationSection("rotation-right");
-        if (rotationRight.wrapped() != null && this.rotationRight == null) {
+        MapConfigurationGetter rotationRight = data.getConfiguration("rotation-right");
+        if (rotationRight.wrapped() != null) {
             Float x = rotationRight.getFloat("x");
             Float y = rotationRight.getFloat("y");
             Float z = rotationRight.getFloat("z");
@@ -386,37 +400,37 @@ public abstract class DisplayEntityHologramPageData implements DisplayHologramPa
         }
 
         DisplayMeta.BillboardConstrain billboardConstrain = data.getEnum("billboard-constrain", DisplayMeta.BillboardConstrain.class);
-        if (billboardConstrain != null && this.billboardConstrain == null) {
+        if (billboardConstrain != null) {
             this.setBillboardConstrain(billboardConstrain);
         }
 
         Integer brightnessOverride = data.getInteger("brightness-override");
-        if (brightnessOverride != null && this.brightnessOverride == null) {
+        if (brightnessOverride != null) {
             this.setBrightnessOverride(brightnessOverride);
         }
 
         Float viewRange = data.getFloat("view-range");
-        if (viewRange != null && this.viewRange == null) {
+        if (viewRange != null) {
             this.setViewRange(viewRange);
         }
 
         Float shadowRadius = data.getFloat("shadow-radius");
-        if (shadowRadius != null && this.shadowRadius == null) {
+        if (shadowRadius != null) {
             this.setShadowRadius(shadowRadius);
         }
 
         Float shadowStrength = data.getFloat("shadow-strength");
-        if (shadowStrength != null && this.shadowStrength == null) {
+        if (shadowStrength != null) {
             this.setShadowStrength(shadowStrength);
         }
 
         Float width = data.getFloat("width");
-        if (width != null && this.width == null) {
+        if (width != null) {
             this.setWidth(width);
         }
 
         Float height = data.getFloat("height");
-        if (height != null && this.height == null) {
+        if (height != null) {
             this.setHeight(height);
         }
 
@@ -426,8 +440,13 @@ public abstract class DisplayEntityHologramPageData implements DisplayHologramPa
         }
     }
 
+    public DisplayEntityHologramPageData getCommon() {
+        return this.common;
+    }
+
     @Override
     public Runnable getChangeListener() {
-        return this.changeListener == null ? () -> {} : this.changeListener;
+        return this.changeListener == null ? () -> {
+        } : this.changeListener;
     }
 }

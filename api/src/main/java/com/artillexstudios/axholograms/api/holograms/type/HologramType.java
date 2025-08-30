@@ -10,7 +10,7 @@ public interface HologramType<T extends HologramPageData> {
 
     HologramPage<?, ?> createHologramPage(Hologram hologram, T data);
 
-    T createPageData();
+    T createPageData(T commonData);
 
-    T createDefaultPageData();
+    T createDefaultPageData(T commonData);
 }

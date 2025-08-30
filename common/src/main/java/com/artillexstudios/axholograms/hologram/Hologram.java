@@ -1,6 +1,7 @@
 package com.artillexstudios.axholograms.hologram;
 
 import com.artillexstudios.axapi.config.adapters.MapConfigurationGetter;
+import com.artillexstudios.axapi.config.adapters.collections.LinkedHashMapAdapter;
 import com.artillexstudios.axapi.utils.Location;
 import com.artillexstudios.axapi.utils.logging.LogUtils;
 import com.artillexstudios.axholograms.api.AxHologramsAPI;
@@ -63,17 +64,10 @@ public class Hologram implements com.artillexstudios.axholograms.api.holograms.H
 
     @Override
     public HologramPageData getCommonData(HologramType<?> type) {
-        HologramPageData data = this.commonData.computeIfAbsent(type, HologramType::createPageData);
+        HologramPageData data = this.commonData.computeIfAbsent(type, t -> t.createPageData(null));
         data.setChangeListener(() -> {
-            Map<String, Object> serialized = new LinkedHashMap<>();
-            data.serialize(serialized);
-            MapConfigurationGetter getter = new MapConfigurationGetter(serialized);
-            for (HologramPageData value : this.commonData.values()) {
-                value.deserialize(getter);
-            }
-
             for (HologramPage page : this.pages) {
-                page.getData().deserialize(getter);
+                page.getData().getChangeListener().run();
             }
         });
         return data;

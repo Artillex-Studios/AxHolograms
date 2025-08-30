@@ -6,6 +6,7 @@ import com.artillexstudios.axapi.packetentity.meta.entity.TextDisplayMeta;
 import com.artillexstudios.axholograms.api.holograms.data.TextDisplayHologramPageData;
 import com.artillexstudios.axholograms.api.holograms.type.HologramType;
 import com.artillexstudios.axholograms.api.holograms.type.HologramTypes;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Map;
@@ -20,6 +21,10 @@ public class TextHologramPageData extends DisplayEntityHologramPageData implemen
     private Boolean hasShadow;
     private Boolean isSeeThrough;
     private Boolean hasDefaultBackground;
+
+    public TextHologramPageData(DisplayEntityHologramPageData common) {
+        super(common);
+    }
 
     @Override
     public String getContent() {
@@ -36,13 +41,14 @@ public class TextHologramPageData extends DisplayEntityHologramPageData implemen
         }
     }
 
+    @Nullable
     @Override
-    public int getLineWidth() {
-        return this.lineWidth;
+    public Integer getLineWidth() {
+        return this.lineWidth == null && this.getCommon() != null ? this.getCommon().lineWidth : this.lineWidth;
     }
 
     @Override
-    public void setLineWidth(int lineWidth) {
+    public void setLineWidth(@Nullable Integer lineWidth) {
         boolean changed = !Objects.equals(this.lineWidth, lineWidth);
         this.lineWidth = lineWidth;
 
@@ -51,13 +57,14 @@ public class TextHologramPageData extends DisplayEntityHologramPageData implemen
         }
     }
 
+    @Nullable
     @Override
-    public int getBackgroundColor() {
-        return this.backgroundColor;
+    public Integer getBackgroundColor() {
+        return this.backgroundColor == null && this.getCommon() != null ? this.getCommon().backgroundColor : this.backgroundColor;
     }
 
     @Override
-    public void setBackgroundColor(int backgroundColor) {
+    public void setBackgroundColor(@Nullable Integer backgroundColor) {
         boolean changed = !Objects.equals(this.backgroundColor, backgroundColor);
         this.backgroundColor = backgroundColor;
 
@@ -66,13 +73,14 @@ public class TextHologramPageData extends DisplayEntityHologramPageData implemen
         }
     }
 
+    @Nullable
     @Override
-    public byte getTextOpacity() {
-        return this.textOpacity;
+    public Byte getTextOpacity() {
+        return this.textOpacity == null && this.getCommon() != null ? this.getCommon().textOpacity : this.textOpacity;
     }
 
     @Override
-    public void setTextOpacity(byte textOpacity) {
+    public void setTextOpacity(@Nullable Byte textOpacity) {
         boolean changed = !Objects.equals(this.textOpacity, textOpacity);
         this.textOpacity = textOpacity;
 
@@ -83,7 +91,7 @@ public class TextHologramPageData extends DisplayEntityHologramPageData implemen
 
     @Override
     public TextDisplayMeta.Alignment getAlignment() {
-        return this.alignment;
+        return this.alignment == null && this.getCommon() != null ? this.getCommon().alignment : this.alignment;
     }
 
     @Override
@@ -96,13 +104,14 @@ public class TextHologramPageData extends DisplayEntityHologramPageData implemen
         }
     }
 
+    @Nullable
     @Override
-    public boolean hasShadow() {
-        return this.hasShadow;
+    public Boolean hasShadow() {
+        return this.hasShadow == null && this.getCommon() != null ? this.getCommon().hasShadow : this.hasShadow;
     }
 
     @Override
-    public void setHasShadow(boolean hasShadow) {
+    public void setHasShadow(@Nullable Boolean hasShadow) {
         boolean changed = !Objects.equals(this.hasShadow, hasShadow);
         this.hasShadow = hasShadow;
 
@@ -111,13 +120,14 @@ public class TextHologramPageData extends DisplayEntityHologramPageData implemen
         }
     }
 
+    @Nullable
     @Override
-    public boolean isSeeThrough() {
-        return this.isSeeThrough;
+    public Boolean isSeeThrough() {
+        return this.isSeeThrough == null && this.getCommon() != null ? this.getCommon().isSeeThrough : this.isSeeThrough;
     }
 
     @Override
-    public void setSeeThrough(boolean isSeeThrough) {
+    public void setSeeThrough(@Nullable Boolean isSeeThrough) {
         boolean changed = !Objects.equals(this.isSeeThrough, isSeeThrough);
         this.isSeeThrough = isSeeThrough;
 
@@ -126,13 +136,14 @@ public class TextHologramPageData extends DisplayEntityHologramPageData implemen
         }
     }
 
+    @Nullable
     @Override
-    public boolean hasDefaultBackground() {
-        return this.hasDefaultBackground;
+    public Boolean hasDefaultBackground() {
+        return this.hasDefaultBackground == null && this.getCommon() != null ? this.getCommon().hasDefaultBackground : this.hasDefaultBackground;
     }
 
     @Override
-    public void setHasDefaultBackground(boolean hasDefaultBackground) {
+    public void setHasDefaultBackground(@Nullable Boolean hasDefaultBackground) {
         boolean changed = !Objects.equals(this.hasDefaultBackground, hasDefaultBackground);
         this.hasDefaultBackground = hasDefaultBackground;
 
@@ -146,38 +157,39 @@ public class TextHologramPageData extends DisplayEntityHologramPageData implemen
         return HologramTypes.TEXT.get();
     }
 
+    @SuppressWarnings("DataFlowIssue")
     @Override
     public void apply(HologramPage<?, ?> page) {
         ((HologramPage<String, com.artillexstudios.axapi.hologram.HologramType<String>>) page).setContent(this.content);
         super.apply(page);
         TextDisplayMeta meta = (TextDisplayMeta) page.getEntityMeta();
 
-        if (this.lineWidth != null) {
-            meta.lineWidth(this.lineWidth);
+        if (this.getLineWidth() != null) {
+            meta.lineWidth(this.getLineWidth());
         }
 
-        if (this.backgroundColor != null) {
-            meta.backgroundColor(this.backgroundColor);
+        if (this.getBackgroundColor() != null) {
+            meta.backgroundColor(this.getBackgroundColor());
         }
 
-        if (this.textOpacity != null) {
-            meta.opacity(this.textOpacity);
+        if (this.getTextOpacity() != null) {
+            meta.opacity(this.getTextOpacity());
         }
 
-        if (this.alignment != null) {
-            meta.alignment(this.alignment);
+        if (this.getAlignment() != null) {
+            meta.alignment(this.getAlignment());
         }
 
-        if (this.hasShadow != null) {
-            meta.shadow(this.hasShadow);
+        if (this.hasShadow() != null) {
+            meta.shadow(this.hasShadow());
         }
 
-        if (this.isSeeThrough != null) {
-            meta.seeThrough(this.isSeeThrough);
+        if (this.isSeeThrough() != null) {
+            meta.seeThrough(this.isSeeThrough());
         }
 
-        if (this.hasDefaultBackground != null) {
-            meta.defaultBackground(this.hasDefaultBackground);
+        if (this.hasDefaultBackground() != null) {
+            meta.defaultBackground(this.hasDefaultBackground());
         }
     }
 
@@ -228,38 +240,43 @@ public class TextHologramPageData extends DisplayEntityHologramPageData implemen
         }
 
         Integer lineWidth = data.getInteger("line-width");
-        if (lineWidth != null && this.lineWidth == null) {
+        if (lineWidth != null) {
             this.setLineWidth(lineWidth);
         }
 
         Integer backgroundColor = data.getInteger("background-color");
-        if (backgroundColor != null && this.backgroundColor == null) {
+        if (backgroundColor != null) {
             this.setBackgroundColor(backgroundColor);
         }
 
         Byte textOpacity = data.getByte("text-opacity");
-        if (textOpacity != null && this.textOpacity == null) {
+        if (textOpacity != null) {
             this.setTextOpacity(textOpacity);
         }
 
         TextDisplayMeta.Alignment alignment = data.getEnum("alignment", TextDisplayMeta.Alignment.class);
-        if (alignment != null && this.alignment == null) {
+        if (alignment != null) {
             this.setAlignment(alignment);
         }
 
         Boolean shadow = data.getBoolean("shadow");
-        if (shadow != null && this.hasShadow == null) {
+        if (shadow != null) {
             this.setHasShadow(shadow);
         }
 
         Boolean seeThrough = data.getBoolean("see-through");
-        if (seeThrough != null && this.isSeeThrough == null) {
+        if (seeThrough != null) {
             this.setSeeThrough(seeThrough);
         }
 
         Boolean hasDefaultBackground = data.getBoolean("default-background");
-        if (hasDefaultBackground != null && this.hasDefaultBackground == null) {
+        if (hasDefaultBackground != null) {
             this.setHasDefaultBackground(hasDefaultBackground);
         }
+    }
+
+    @Override
+    public TextHologramPageData getCommon() {
+        return (TextHologramPageData) super.getCommon();
     }
 }

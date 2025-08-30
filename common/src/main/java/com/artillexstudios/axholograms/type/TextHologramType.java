@@ -20,7 +20,7 @@ public class TextHologramType implements HologramType<TextHologramPageData> {
         TextDisplayMeta meta = (TextDisplayMeta) page.getEntityMeta();
         data.apply(page);
         data.setChangeListener(() -> {
-            meta.resetSilently();
+            meta.reset();
             data.apply(page);
         });
         return page;
@@ -28,13 +28,13 @@ public class TextHologramType implements HologramType<TextHologramPageData> {
 
 
     @Override
-    public TextHologramPageData createPageData() {
-        return new TextHologramPageData();
+    public TextHologramPageData createPageData(TextHologramPageData commonData) {
+        return new TextHologramPageData(commonData);
     }
 
     @Override
-    public TextHologramPageData createDefaultPageData() {
-        TextHologramPageData data = this.createPageData();
+    public TextHologramPageData createDefaultPageData(TextHologramPageData commonData) {
+        TextHologramPageData data = this.createPageData(commonData);
         if (Config.addDefaultData) {
             data.setContent("This is a hologram!\nEdit its content with /hologram edit <name>");
         } else {
