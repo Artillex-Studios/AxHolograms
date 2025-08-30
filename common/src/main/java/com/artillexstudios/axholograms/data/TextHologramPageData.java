@@ -3,9 +3,11 @@ package com.artillexstudios.axholograms.data;
 import com.artillexstudios.axapi.config.adapters.MapConfigurationGetter;
 import com.artillexstudios.axapi.hologram.page.HologramPage;
 import com.artillexstudios.axapi.packetentity.meta.entity.TextDisplayMeta;
+import com.artillexstudios.axapi.utils.logging.LogUtils;
 import com.artillexstudios.axholograms.api.holograms.data.TextDisplayHologramPageData;
 import com.artillexstudios.axholograms.api.holograms.type.HologramType;
 import com.artillexstudios.axholograms.api.holograms.type.HologramTypes;
+import com.artillexstudios.axholograms.config.Config;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -237,6 +239,10 @@ public class TextHologramPageData extends DisplayEntityHologramPageData implemen
         List<String> contentList = data.getStringList("content");
         if (contentList != null) {
             this.setContent(String.join("\n<br>", contentList));
+        }
+
+        if (Config.debug) {
+            LogUtils.debug("Deserialized content: {}", this.content.replace("\n", "<newline>"));
         }
 
         Integer lineWidth = data.getInteger("line-width");
