@@ -2,7 +2,7 @@ package com.artillexstudios.axholograms.command;
 
 import com.artillexstudios.axapi.packetentity.meta.entity.DisplayMeta;
 import com.artillexstudios.axapi.packetentity.meta.entity.TextDisplayMeta;
-import com.artillexstudios.axapi.utils.Location;
+import com.artillexstudios.axapi.utils.position.Location;
 import com.artillexstudios.axapi.utils.MessageUtils;
 import com.artillexstudios.axapi.utils.PaperUtils;
 import com.artillexstudios.axapi.utils.Quaternion;
@@ -19,6 +19,7 @@ import com.artillexstudios.axholograms.data.TextHologramPageData;
 import com.artillexstudios.axholograms.hologram.HologramPage;
 import dev.jorel.commandapi.CommandAPI;
 import dev.jorel.commandapi.CommandAPIBukkitConfig;
+import dev.jorel.commandapi.CommandAPIPaperConfig;
 import dev.jorel.commandapi.CommandTree;
 import dev.jorel.commandapi.arguments.BooleanArgument;
 import dev.jorel.commandapi.arguments.FloatArgument;
@@ -35,9 +36,8 @@ import java.util.Locale;
 public class AxHologramsCommand {
 
     public static void onLoad(AxHologramsPlugin plugin) {
-        CommandAPI.onLoad(new CommandAPIBukkitConfig(plugin)
+        CommandAPI.onLoad(new CommandAPIPaperConfig(plugin)
                 .setNamespace("axholograms")
-                .skipReloadDatapacks(true)
         );
     }
 

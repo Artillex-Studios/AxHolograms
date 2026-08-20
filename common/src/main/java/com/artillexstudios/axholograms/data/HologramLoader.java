@@ -3,7 +3,7 @@ package com.artillexstudios.axholograms.data;
 import com.artillexstudios.axapi.config.YamlConfiguration;
 import com.artillexstudios.axapi.config.adapters.MapConfigurationGetter;
 import com.artillexstudios.axapi.libs.snakeyaml.DumperOptions;
-import com.artillexstudios.axapi.utils.Location;
+import com.artillexstudios.axapi.utils.position.Location;
 import com.artillexstudios.axapi.utils.logging.LogUtils;
 import com.artillexstudios.axholograms.api.AxHologramsAPI;
 import com.artillexstudios.axholograms.api.holograms.data.HologramPageData;

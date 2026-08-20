@@ -1,8 +1,8 @@
 package com.artillexstudios.axholograms.api.serializer;
 
 import com.artillexstudios.axapi.serializers.Serializer;
-import com.artillexstudios.axapi.utils.Location;
-import com.artillexstudios.axapi.utils.World;
+import com.artillexstudios.axapi.utils.position.Location;
+import com.artillexstudios.axapi.utils.position.World;
 
 import java.util.regex.Pattern;
 

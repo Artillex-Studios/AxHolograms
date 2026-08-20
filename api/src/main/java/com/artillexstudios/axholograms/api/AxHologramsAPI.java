@@ -1,6 +1,6 @@
 package com.artillexstudios.axholograms.api;
 
-import com.artillexstudios.axapi.utils.Location;
+import com.artillexstudios.axapi.utils.position.Location;
 import com.artillexstudios.axholograms.api.holograms.Hologram;
 import com.artillexstudios.axholograms.api.holograms.HologramRegistry;
 import com.artillexstudios.axholograms.api.holograms.data.HologramPageData;

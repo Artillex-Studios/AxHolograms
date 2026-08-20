@@ -1,8 +1,6 @@
 package com.artillexstudios.axholograms.hologram;
 
-import com.artillexstudios.axapi.config.adapters.MapConfigurationGetter;
-import com.artillexstudios.axapi.config.adapters.collections.LinkedHashMapAdapter;
-import com.artillexstudios.axapi.utils.Location;
+import com.artillexstudios.axapi.utils.position.Location;
 import com.artillexstudios.axapi.utils.logging.LogUtils;
 import com.artillexstudios.axholograms.api.AxHologramsAPI;
 import com.artillexstudios.axholograms.api.holograms.HologramPage;

@@ -30,7 +30,7 @@ public final class AxHologramsPlugin extends AxPlugin {
 
     @Override
     public void dependencies(DependencyManagerWrapper manager) {
-        manager.dependency("dev{}jorel:commandapi-bukkit-shade:10.1.2", true);
+        manager.dependency("dev{}jorel:commandapi-paper-shade:12.0.0");
         manager.relocate("dev{}jorel{}commandapi", "com.artillexstudios.axholograms.libs.commandapi");
     }
 

@@ -1,6 +1,6 @@
 package com.artillexstudios.axholograms.api.holograms;
 
-import com.artillexstudios.axapi.utils.Location;
+import com.artillexstudios.axapi.utils.position.Location;
 import com.artillexstudios.axholograms.api.holograms.data.HologramPageData;
 import com.artillexstudios.axholograms.api.holograms.type.HologramType;
 import org.jetbrains.annotations.ApiStatus;
