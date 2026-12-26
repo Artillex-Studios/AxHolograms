@@ -1,7 +1,7 @@
 plugins {
     id("java")
     id("maven-publish")
-    id("com.gradleup.shadow") version "9.0.1"
+    id("com.gradleup.shadow") version "9.6.1"
 }
 
 group = "com.artillexstudios.axholograms"
@@ -34,7 +34,7 @@ subprojects {
     }
 
     dependencies {
-        implementation("com.artillexstudios.axapi:axapi:2.2.0-DEV-ITEMS-27:all")
+        implementation("com.artillexstudios.axapi:axapi:2.3.0-DEV-NEW-VERSION-20:all")
         compileOnly("com.github.ben-manes.caffeine:caffeine:3.2.0")
         compileOnly("io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT")
         compileOnly("dev.jorel:commandapi-paper-shade:12.0.0")
