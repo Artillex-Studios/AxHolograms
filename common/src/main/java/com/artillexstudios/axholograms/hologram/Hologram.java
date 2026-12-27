@@ -1,7 +1,7 @@
 package com.artillexstudios.axholograms.hologram;
 
-import com.artillexstudios.axapi.utils.position.Location;
 import com.artillexstudios.axapi.utils.logging.LogUtils;
+import com.artillexstudios.axapi.utils.position.Location;
 import com.artillexstudios.axholograms.api.AxHologramsAPI;
 import com.artillexstudios.axholograms.api.holograms.HologramPage;
 import com.artillexstudios.axholograms.api.holograms.data.HologramPageData;
@@ -13,7 +13,6 @@ import com.google.common.base.Preconditions;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 

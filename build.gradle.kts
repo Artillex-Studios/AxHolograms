@@ -35,9 +35,9 @@ subprojects {
 
     dependencies {
         implementation("com.artillexstudios.axapi:axapi:2.3.0-DEV-NEW-VERSION-20:all")
-        compileOnly("com.github.ben-manes.caffeine:caffeine:3.2.0")
+        implementation("dev.jorel:commandapi-paper-shade:12.1.0")
         compileOnly("io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT")
-        compileOnly("dev.jorel:commandapi-paper-shade:12.0.0")
+        compileOnly("com.github.ben-manes.caffeine:caffeine:3.2.0")
         compileOnly("org.apache.commons:commons-lang3:3.14.0")
         compileOnly("me.clip:placeholderapi:2.11.6")
         compileOnly("commons-io:commons-io:2.16.1")

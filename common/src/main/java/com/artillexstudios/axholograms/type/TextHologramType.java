@@ -2,6 +2,7 @@ package com.artillexstudios.axholograms.type;
 
 import com.artillexstudios.axapi.hologram.Hologram;
 import com.artillexstudios.axapi.hologram.page.HologramPage;
+import com.artillexstudios.axapi.packetentity.meta.entity.DisplayMeta;
 import com.artillexstudios.axapi.packetentity.meta.entity.TextDisplayMeta;
 import com.artillexstudios.axholograms.api.holograms.type.HologramType;
 import com.artillexstudios.axholograms.config.Config;
@@ -40,6 +41,7 @@ public class TextHologramType implements HologramType<TextHologramPageData> {
         } else {
             data.setContent("");
         }
+        data.setBillboardConstrain(DisplayMeta.BillboardConstrain.CENTER);
         return data;
     }
 }

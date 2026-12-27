@@ -2,11 +2,11 @@ package com.artillexstudios.axholograms.command;
 
 import com.artillexstudios.axapi.packetentity.meta.entity.DisplayMeta;
 import com.artillexstudios.axapi.packetentity.meta.entity.TextDisplayMeta;
-import com.artillexstudios.axapi.utils.position.Location;
 import com.artillexstudios.axapi.utils.MessageUtils;
 import com.artillexstudios.axapi.utils.PaperUtils;
 import com.artillexstudios.axapi.utils.Quaternion;
 import com.artillexstudios.axapi.utils.Vector3f;
+import com.artillexstudios.axapi.utils.position.Location;
 import com.artillexstudios.axholograms.AxHologramsPlugin;
 import com.artillexstudios.axholograms.api.AxHologramsAPI;
 import com.artillexstudios.axholograms.api.holograms.Hologram;
@@ -18,7 +18,6 @@ import com.artillexstudios.axholograms.data.DisplayEntityHologramPageData;
 import com.artillexstudios.axholograms.data.TextHologramPageData;
 import com.artillexstudios.axholograms.hologram.HologramPage;
 import dev.jorel.commandapi.CommandAPI;
-import dev.jorel.commandapi.CommandAPIBukkitConfig;
 import dev.jorel.commandapi.CommandAPIPaperConfig;
 import dev.jorel.commandapi.CommandTree;
 import dev.jorel.commandapi.arguments.BooleanArgument;
@@ -317,13 +316,13 @@ public class AxHologramsCommand {
                                             hologram.save();
                                         })
                                         .then(new IntegerArgument("amount")
-                                                        .executes((sender, args) -> {
-                                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
-                                                            Integer brightnessOverride = args.getByClass("amount", Integer.class);
-                                                            DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
-                                                            data.setBrightnessOverride(brightnessOverride);
-                                                            hologram.save();
-                                                        })
+                                                .executes((sender, args) -> {
+                                                    Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                                    Integer brightnessOverride = args.getByClass("amount", Integer.class);
+                                                    DisplayEntityHologramPageData data = (DisplayEntityHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                                    data.setBrightnessOverride(brightnessOverride);
+                                                    hologram.save();
+                                                })
                                         )
                                 )
                                 .then(new LiteralArgument("viewrange")
@@ -492,14 +491,14 @@ public class AxHologramsCommand {
                                                         .toList()
                                                         .toArray(new String[0])
                                                 )
-                                                .executes((sender, args) -> {
-                                                    Hologram hologram = args.getByClass("hologram", Hologram.class);
-                                                    String alignmentName = args.getByClass("value", String.class);
-                                                    TextDisplayMeta.Alignment alignment = TextDisplayMeta.Alignment.valueOf(alignmentName.toUpperCase(Locale.ENGLISH));
-                                                    TextHologramPageData data = (TextHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
-                                                    data.setAlignment(alignment);
-                                                    hologram.save();
-                                                })
+                                                        .executes((sender, args) -> {
+                                                            Hologram hologram = args.getByClass("hologram", Hologram.class);
+                                                            String alignmentName = args.getByClass("value", String.class);
+                                                            TextDisplayMeta.Alignment alignment = TextDisplayMeta.Alignment.valueOf(alignmentName.toUpperCase(Locale.ENGLISH));
+                                                            TextHologramPageData data = (TextHologramPageData) hologram.getCommonData(HologramTypes.TEXT.get());
+                                                            data.setAlignment(alignment);
+                                                            hologram.save();
+                                                        })
                                         )
                                 )
                                 .then(new LiteralArgument("shadow")
